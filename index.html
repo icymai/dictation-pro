@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Dictation Pro</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Dictation Pro">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23252b5c'/%3E%3Cg stroke='%23fff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 14v4M11 10v12M16 6v20M21 10v12M26 14v4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=12">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-4.5L20 9M20 4v5h-5M20 13a8 8 0 0 1-14 4.500L4 15M4 20v-5h5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.700"/><circle cx="8" cy="17" r="2.700"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.500"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="brand" href="#">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M6 14v4M11 10v12M16 6v20M21 10v12M26 14v4"/></svg>
+    Dictation Pro
+  </a>
+  <a class="top-link" href="#">My videos</a>
+</header>
+
+<p id="notice" class="notice" role="alert" hidden></p>
+
+<main id="home" hidden>
+  <h1>My videos</h1>
+  <div id="videos" class="videos"></div>
+  <section class="add">
+    <h2>Add a video</h2>
+    <p class="touch-only">Add new videos on your computer. To bring them here, save a backup on the computer, send that file to this phone, then restore it below.</p>
+    <p id="install-tip" class="touch-only install-tip" hidden><b>Put the app on your Home Screen first.</b> In Safari, tap Share, then Add to Home Screen, and open Dictation Pro from there. Videos you restore in Safari don't move to the Home Screen app.</p>
+    <div class="add-ways">
+      <div>
+        <h3>From YouTube</h3>
+        <p>Open a video on YouTube, then click <b>Send to dictation</b> in your bookmarks bar.</p>
+        <details id="setup">
+          <summary>Set up the bookmark</summary>
+          <p>Drag this button up to your bookmarks bar. Press Command+Shift+B if you can't see the bar.</p>
+          <a id="send-button" class="btn btn-navy" href="#">Send to dictation</a>
+          <p id="send-msg" role="status"></p>
+        </details>
+      </div>
+      <form id="paste-form">
+        <h3>With a link</h3>
+        <label for="link">YouTube link</label>
+        <input id="link" type="text" autocomplete="off" placeholder="https://www.youtube.com/watch?v=...">
+        <details id="paste-box">
+          <summary>Paste the transcript yourself</summary>
+          <label for="paste">Transcript, with its times</label>
+          <textarea id="paste" rows="4" placeholder="0:00 First line..."></textarea>
+        </details>
+        <button class="btn btn-sky">Add video</button>
+        <p id="paste-msg" class="form-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+  <section class="add backup">
+    <h2>Backup</h2>
+    <p>Your videos are kept only in this browser. A backup file holds your videos, joined sentences and progress, so you can bring them back.</p>
+    <div class="backup-buttons">
+      <button id="backup-save" class="btn btn-sky" type="button">Save a backup</button>
+      <button id="backup-open" class="btn btn-plain" type="button">Restore a backup</button>
+      <input id="backup-file" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p id="backup-msg" class="form-msg" role="status"></p>
+    <p id="backup-last" class="tip"></p>
+  </section>
+</main>
+
+<main id="practice" hidden>
+  <div class="lesson-bar">
+    <h1 id="title">Loading...</h1>
+    <div id="activities" class="modes activities" role="group" aria-label="Practice">
+      <button type="button" data-activity="dictation">Dictation</button>
+      <button type="button" data-activity="shadowing">Shadowing</button>
+    </div>
+    <div class="toggles">
+      <button id="toggle-video" class="btn btn-plain" type="button"></button>
+      <button id="toggle-transcript" class="btn btn-plain" type="button"></button>
+    </div>
+  </div>
+  <div id="panels" class="panels">
+    <section class="panel video-panel" aria-label="Video">
+      <div id="player-box"><div id="player"></div></div>
+      <p id="video-msg" class="form-msg" role="status"></p>
+      <div class="pair">
+        <button id="start" class="btn btn-navy" type="button"><svg><use href="#i-play"/></svg>Start</button>
+        <button id="replay-big" class="btn btn-sky" type="button"><svg><use href="#i-replay"/></svg>Replay</button>
+      </div>
+    </section>
+
+    <section class="panel work-panel" aria-label="Practice">
+      <div id="modes" class="modes" role="group" aria-label="Difficulty">
+        <button type="button" data-mode="easy">Easy</button>
+        <button type="button" data-mode="normal">Normal</button>
+        <button type="button" data-mode="hard">Hard</button>
+      </div>
+      <div class="controls">
+        <button id="prev" type="button" aria-label="Previous sentence"><svg><use href="#i-prev"/></svg></button>
+        <button id="replay" type="button" aria-label="Replay sentence"><svg><use href="#i-replay"/></svg></button>
+        <button id="play" type="button" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+        <button id="skip" type="button" aria-label="Next sentence"><svg><use href="#i-next"/></svg></button>
+        <span class="count" id="count"></span>
+        <label class="speed"><span class="sr">Speed</span>
+          <select id="speed"><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1">1x</option><option value="1.25">1.25x</option></select>
+        </label>
+        <button id="open-settings" type="button" aria-label="Settings and shortcuts"><svg><use href="#i-gear"/></svg></button>
+      </div>
+      <div id="exercise"></div>
+      <p id="work-msg" class="work-msg" role="status"></p>
+      <button id="show-all" class="btn btn-yellow" type="button">Show all words</button>
+      <button id="main-action" class="btn btn-navy" type="button">Check</button>
+      <p id="tip" class="tip"></p>
+    </section>
+
+    <section class="panel transcript-panel" aria-label="Transcript">
+      <div class="transcript-head">
+        <h2>Transcript</h2><span id="percent" class="percent">0%</span>
+      </div>
+      <div class="bar"><div id="bar-fill"></div></div>
+      <label id="part-label" hidden><span class="sr">Part of the video</span><select id="part"></select></label>
+      <button id="edit-sentences" class="link-btn" type="button">Join sentences</button>
+      <div id="edit-tools" class="edit-tools" hidden>
+        <p id="edit-msg" class="tip" role="status"></p>
+        <button id="separate-all" class="link-btn" type="button">Separate all</button>
+      </div>
+      <ol id="rows"></ol>
+    </section>
+  </div>
+</main>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h2>Settings</h2>
+    <label>Play each sentence
+      <select id="set-repeat"><option value="1">once</option><option value="2">twice</option><option value="3">3 times</option></select></label>
+    <label>Start each sentence earlier (seconds) <input id="set-lead" type="number" min="0" max="3" step="0.1"></label>
+    <label>Stop each sentence later (seconds) <input id="set-tail" type="number" min="0" max="3" step="0.1"></label>
+    <h3 class="keyboard-only">Keyboard</h3>
+    <dl class="keyboard-only">
+      <dt>Enter</dt><dd>Check, then go to the next sentence</dd>
+      <dt>Shift + Enter</dt><dd>Replay the sentence</dd>
+      <dt>Option + ↑ or ↓</dt><dd>Previous or next sentence</dd>
+      <dt>Space, Backspace</dt><dd>Next or previous blank (Easy and Normal)</dd>
+      <dt>Space</dt><dd>Shadowing: start or stop recording</dd>
+      <dt>C</dt><dd>Shadowing: compare the video with you</dd>
+    </dl>
+    <button class="btn btn-navy">Done</button>
+  </form>
+</dialog>
+<dialog id="ask-restore">
+  <form method="dialog">
+    <h2>Which version do you want?</h2>
+    <p id="restore-text"></p>
+    <div class="pair"><button class="btn btn-plain" value="keep">Keep what's here</button><button class="btn btn-navy" value="backup">Use the backup</button></div>
+    <button class="btn btn-plain" value="cancel">Cancel</button>
+  </form>
+</dialog>
+
+<dialog id="ask-delete">
+  <form method="dialog">
+    <h2>Delete this video?</h2>
+    <p id="delete-text"></p>
+    <div class="pair"><button class="btn btn-plain" value="no">Keep it</button><button class="btn btn-red" value="yes">Delete</button></div>
+  </form>
+</dialog>
+<dialog id="finished">
+  <form method="dialog">
+    <h2 id="finished-title"></h2>
+    <p id="finished-text"></p>
+    <div class="pair"><button class="btn btn-plain" value="stay">Stay here</button><button id="finished-go" class="btn btn-navy" value="go"></button></div>
+    <button id="finished-again" class="btn btn-plain" value="again">Practise again from the start</button>
+    <p class="tip">This clears your progress here, but keeps the sentences you joined.</p>
+  </form>
+</dialog>
+
+<script src="app.js?v=13"></script>
+</body>
+</html>
